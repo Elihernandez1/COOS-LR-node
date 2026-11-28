@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="640" viewBox="0 0 920 640" font-family="Arial, Helvetica, sans-serif">
+  <rect x="0" y="0" width="920" height="640" rx="16" fill="#ffffff"/>
+  <rect x="1" y="1" width="918" height="638" rx="15" fill="none" stroke="#e5e5e5" stroke-width="2"/>
+
+  <text x="460" y="44" text-anchor="middle" font-size="22" font-weight="bold" fill="#1a1a2e">COOS-LR — How a request reaches its restaurant</text>
+  <text x="460" y="70" text-anchor="middle" font-size="14" fill="#666666">Tenant context is established once, at the edge of the request, and carried through to the database.</text>
+
+  <!-- Arrow marker -->
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#0E9F8E"/>
+    </marker>
+  </defs>
+
+  <!-- Box 1: Customer request -->
+  <rect x="210" y="96" width="500" height="58" rx="10" fill="#FFF4E8" stroke="#E8751A" stroke-width="2"/>
+  <text x="460" y="121" text-anchor="middle" font-size="17" font-weight="bold" fill="#1a1a2e">Customer request</text>
+  <text x="460" y="142" text-anchor="middle" font-size="13" fill="#555555">Browser · /order/pizzeria-luigi</text>
+
+  <line x1="460" y1="154" x2="460" y2="180" stroke="#0E9F8E" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- Box 2: Subdomain slug -->
+  <rect x="210" y="180" width="500" height="58" rx="10" fill="#EAF7F5" stroke="#0E9F8E" stroke-width="2"/>
+  <text x="460" y="205" text-anchor="middle" font-size="17" font-weight="bold" fill="#1a1a2e">Subdomain slug</text>
+  <text x="460" y="226" text-anchor="middle" font-size="13" fill="#555555">pizzeria-luigi · sakura-sushi · brew-and-bean</text>
+
+  <line x1="460" y1="238" x2="460" y2="264" stroke="#0E9F8E" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- Box 3: Tenant resolution -->
+  <rect x="210" y="264" width="500" height="58" rx="10" fill="#EAF7F5" stroke="#0E9F8E" stroke-width="2"/>
+  <text x="460" y="289" text-anchor="middle" font-size="17" font-weight="bold" fill="#1a1a2e">Tenant resolution</text>
+  <text x="460" y="310" text-anchor="middle" font-size="13" fill="#555555">slug resolves to one tenant in the tenants table</text>
+
+  <line x1="460" y1="322" x2="460" y2="348" stroke="#0E9F8E" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- Box 4: Tenant context -->
+  <rect x="210" y="348" width="500" height="58" rx="10" fill="#FFF4E8" stroke="#E8751A" stroke-width="2"/>
+  <text x="460" y="373" text-anchor="middle" font-size="17" font-weight="bold" fill="#1a1a2e">Tenant context</text>
+  <text x="460" y="394" text-anchor="middle" font-size="13" fill="#555555">attached to the request and the session</text>
+
+  <line x1="460" y1="406" x2="460" y2="432" stroke="#0E9F8E" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- Box 5: Express REST API -->
+  <rect x="210" y="432" width="500" height="58" rx="10" fill="#EAF7F5" stroke="#0E9F8E" stroke-width="2"/>
+  <text x="460" y="457" text-anchor="middle" font-size="17" font-weight="bold" fill="#1a1a2e">Express REST API</text>
+  <text x="460" y="478" text-anchor="middle" font-size="13" fill="#555555">auth · admin · customer · staff · orders · tenant</text>
+
+  <line x1="460" y1="490" x2="460" y2="516" stroke="#0E9F8E" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- Box 6: PostgreSQL -->
+  <rect x="210" y="516" width="500" height="58" rx="10" fill="#EDEDF4" stroke="#4A4A6A" stroke-width="2"/>
+  <text x="460" y="541" text-anchor="middle" font-size="17" font-weight="bold" fill="#1a1a2e">PostgreSQL</text>
+  <text x="460" y="562" text-anchor="middle" font-size="13" fill="#555555">every query scoped to the tenant</text>
+
+  <!-- Roles note -->
+  <text x="460" y="612" text-anchor="middle" font-size="13" fill="#666666">Three roles ride the same flow — customers order and track · staff manage their own restaurant · admins oversee tenants</text>
+</svg>
