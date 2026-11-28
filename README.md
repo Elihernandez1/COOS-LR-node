@@ -52,6 +52,8 @@ accounts, and orders)
 ```
 
 This slug-to-tenant diagram is the core architectural idea of the project: tenant context is established once, at the edge of the request, and carried through to the database.
+![Architecture — slug to tenant flow](docs/architecture.svg)
+
 
 ## 6. Technology stack
 
@@ -82,7 +84,7 @@ Note: No schema or migration file exists in the repo — the tables are provisio
 | orders | order_id, tenant_id, customer_name, customer_phone, delivery_address, special_notes, payment_method, status, total_amount, created_at, cancelled_reason |
 | order_line_items | order_id, item_id, item_name, unit_price, quantity, subtotal |
 
-*[Add the schema diagram image here — image still to be supplied.]*
+![Database schema — six tables](docs/schema.svg)
 
 ## 8. API documentation
 
